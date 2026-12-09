@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/api/page" },
+    { "source": "/index.php", "destination": "/api/page" },
+    { "source": "/api/products.php", "destination": "/api/products-v" },
+    { "source": "/api/products", "destination": "/api/products-v" },
+    { "source": "/api/sync.php", "destination": "/api/sync-v" },
+    { "source": "/api/sync", "destination": "/api/sync-v" },
+    { "source": "/api/order.php", "destination": "/api/order-v" },
+    { "source": "/api/order", "destination": "/api/order-v" },
+    { "source": "/api/enquiry.php", "destination": "/api/enquiry-v" },
+    { "source": "/api/enquiry", "destination": "/api/enquiry-v" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ]
+}

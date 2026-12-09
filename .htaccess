@@ -1,0 +1,23 @@
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(\.env|\.env\.example|composer\.(json|lock)|README\.md|router\.php|sync\.php)$ - [F,L,NC]
+  RewriteRule ^(storage|lib)(/|$) - [F,L,NC]
+</IfModule>
+
+<FilesMatch "^(\.env|\.env\.example|sync\.php|router\.php|README\.md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>

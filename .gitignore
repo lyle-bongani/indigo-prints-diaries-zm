@@ -1,0 +1,11 @@
+.env
+.vercel/
+node_modules/
+storage/orders.json
+storage/enquiries.json
+storage/mail_log.json
+storage/products_synced.json
+storage/price_changes.json
+storage/fx_cache.json
+storage/*.lock
+storage/*.tmp*

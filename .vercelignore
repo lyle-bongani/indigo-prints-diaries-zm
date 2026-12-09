@@ -1,0 +1,10 @@
+.env
+.env.*
+.htaccess
+router.php
+sync.php
+index.php
+lib/
+storage/
+api/*.php
+README.md

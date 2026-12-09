@@ -1,0 +1,8 @@
+{
+  "name": "indigo-prints-diaries-zm",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

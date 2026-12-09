@@ -11,10 +11,10 @@ echo sprintf(
     $result['last_synced_at'],
     $payload['site_market'],
     $payload['currency_code'],
-    $payload['fx_rate'],
+    $result['fx_rate'],
     $payload['currency_code'],
-    $payload['fx_source'],
-    $payload['markup_percent']
+    $result['fx_source'],
+    $result['markup_percent']
 );
 echo sprintf(
     "Status: %s | Products: %d | Priced: %d | Price Changes: %d | Version: %s\n",

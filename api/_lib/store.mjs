@@ -59,7 +59,7 @@ export function calculateRetailPrice(baseZar, fxRate, markupPercent) {
 
 export function formatPrice(amount, symbol, space) {
   if (amount === null || amount === undefined || !Number.isFinite(Number(amount))) {
-    return "Sync for Price";
+    return "Request Quote";
   }
   const formatted = Number(amount).toLocaleString("en-US", {
     minimumFractionDigits: 2,
@@ -372,11 +372,30 @@ function loadEnvOverrides(cfg) {
 }
 
 export function stripSensitiveFields(payload) {
+  const {
+    markup_percent,
+    fx_rate,
+    fx_source,
+    fx_updated_at,
+    sync_status,
+    sync_message,
+    priced_count,
+    changes_count,
+    ...restTop
+  } = payload;
   return {
-    ...payload,
+    ...restTop,
     products: (payload.products || []).map((p) => {
-      const { base_price_zar, ...rest } = p;
-      return rest;
+      const {
+        base_price_zar,
+        price_changed,
+        previous_retail_price,
+        previous_retail_price_formatted,
+        price_delta_percent,
+        price_changed_at,
+        ...restProd
+      } = p;
+      return restProd;
     }),
   };
 }
@@ -569,6 +588,9 @@ export async function runPriceSync(force = false, mockLiveMap = null) {
     ok: true,
     sync_status: syncStatus,
     sync_message: syncMessage,
+    fx_rate: fxRate,
+    fx_source: fxInfo.source,
+    markup_percent: markupPercent,
     updated_count: newProducts.length,
     priced_count: pricedCount,
     changes_count: changesDetected,

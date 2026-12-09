@@ -29,10 +29,7 @@
   const clearActiveFilterBtn = document.getElementById("clearActiveFilterBtn");
   const emptyResetBtn = document.getElementById("emptyResetBtn");
 
-  const syncStatusText = document.getElementById("syncStatusText");
-  const syncNowBtn = document.getElementById("syncNowBtn");
   const totalStockMetric = document.getElementById("totalStockMetric");
-  const footerFxInfo = document.getElementById("footerFxInfo");
 
   const searchToggleBtn = document.getElementById("searchToggleBtn");
   const searchOverlay = document.getElementById("searchOverlay");
@@ -61,10 +58,8 @@
   const modalThumbs = document.getElementById("modalThumbs");
   const modalSku = document.getElementById("modalSku");
   const modalStockBadge = document.getElementById("modalStockBadge");
-  const modalDeltaBadge = document.getElementById("modalDeltaBadge");
   const modalTitle = document.getElementById("modalTitle");
   const modalPrice = document.getElementById("modalPrice");
-  const modalPrevPrice = document.getElementById("modalPrevPrice");
   const modalSubtotalLine = document.getElementById("modalSubtotalLine");
   const modalDescription = document.getElementById("modalDescription");
   const modalSpecsGrid = document.getElementById("modalSpecsGrid");
@@ -145,7 +140,7 @@
 
   function formatCurrency(amount) {
     if (amount === null || amount === undefined || Number.isNaN(Number(amount))) {
-      return "Sync for Price";
+      return "Request Quote";
     }
     const sym = payload.currency_symbol || "$";
     const space = Boolean(payload.currency_space) ? " " : "";
@@ -164,24 +159,7 @@
       .replace(/'/g, "&#39;");
   }
 
-  function updateSyncHeaderStatus() {
-    if (!syncStatusText) return;
-    const status = payload.sync_status || "credentials_required";
-    const pricedCount = payload.priced_count || 0;
-    const totalCount = ALL_PRODUCTS.length;
-
-    if (status === "synced" || status === "override_active") {
-      syncStatusText.textContent = `Live ${payload.currency_code || "USD"} Sync (${pricedCount}/${totalCount} priced)`;
-    } else if (status === "auth_failed") {
-      syncStatusText.textContent = "Login failed (check .env)";
-    } else {
-      syncStatusText.textContent = "Add TOG login in .env to sync prices";
-    }
-
-    if (footerFxInfo && payload.fx_rate) {
-      footerFxInfo.textContent = `FX 1 ZAR = ${Number(payload.fx_rate).toFixed(4)} ${payload.currency_code || "USD"}`;
-    }
-
+  function updateStockSummary() {
     if (totalStockMetric) {
       const totalStock = ALL_PRODUCTS.reduce((acc, p) => acc + (Number(p.available_stock) || 0), 0);
       totalStockMetric.textContent = formatNumber(totalStock);
@@ -287,17 +265,12 @@
       let badgeHtml = "";
       if (!prod.in_stock) {
         badgeHtml = `<span class="card-badge is-out">OUT OF STOCK</span>`;
-      } else if (prod.price_changed) {
-        badgeHtml = `<span class="card-badge is-price-updated">PRICE UPDATED</span>`;
       } else if (prod.format === "Set") {
         badgeHtml = `<span class="card-badge">GIFT SET</span>`;
       }
 
       const hasPrice = prod.retail_price !== null && prod.retail_price !== undefined;
       const priceStr = prod.retail_price_formatted || formatCurrency(prod.retail_price);
-      const prevStr = prod.price_changed && prod.previous_retail_price_formatted
-        ? `<span class="card-prev-price">${escapeHtml(prod.previous_retail_price_formatted)}</span>`
-        : "";
 
       const stockText = prod.in_stock
         ? `${formatNumber(prod.available_stock)} in stock`
@@ -317,7 +290,6 @@
             <p class="card-sub">${escapeHtml(prod.product_code)}, ${escapeHtml(prod.colours)}</p>
             <p class="card-price-line">
               <span class="card-price ${hasPrice ? "" : "is-pending"}">${escapeHtml(priceStr)}</span>
-              ${prevStr}
             </p>
             <p class="card-stock ${prod.in_stock ? "" : "is-out"}">${stockText}</p>
           </div>
@@ -380,7 +352,7 @@
 
   function updateModalSubtotal(prod) {
     if (!prod || prod.retail_price === null || prod.retail_price === undefined) {
-      modalSubtotalLine.textContent = "Live pricing appears automatically once TOG credentials are synced.";
+      modalSubtotalLine.textContent = "Submit a quote request for confirmed volume pricing and branding lead time.";
       return;
     }
     const qty = Math.max(1, parseInt(modalQtyInput.value, 10) || 1);
@@ -395,17 +367,6 @@
     modalSku.textContent = prod.product_code;
     modalTitle.textContent = `${prod.product_name} (${prod.colours})`;
     modalPrice.textContent = prod.retail_price_formatted || formatCurrency(prod.retail_price);
-
-    if (prod.price_changed && prod.previous_retail_price_formatted) {
-      modalPrevPrice.textContent = prod.previous_retail_price_formatted;
-      modalPrevPrice.hidden = false;
-      const sign = (prod.price_delta_percent || 0) > 0 ? "+" : "";
-      modalDeltaBadge.textContent = `Price Updated (${sign}${prod.price_delta_percent ?? 0}%)`;
-      modalDeltaBadge.hidden = false;
-    } else {
-      modalPrevPrice.hidden = true;
-      modalDeltaBadge.hidden = true;
-    }
 
     modalDescription.textContent = prod.description;
 
@@ -519,7 +480,7 @@
         totalCartons += cartons;
 
         const hasPrice = prod.retail_price !== null && prod.retail_price !== undefined;
-        let priceMeta = "Sync for Price";
+        let priceMeta = "Request Quote";
         if (hasPrice) {
           const lineTotal = prod.retail_price * entry.qty;
           totalAmount += lineTotal;
@@ -555,7 +516,7 @@
     drawerTotalCartons.textContent = formatNumber(totalCartons);
     drawerTotalAmount.textContent = totalAmount > 0
       ? (allPriced ? formatCurrency(totalAmount) : `${formatCurrency(totalAmount)} + unpriced`)
-      : "Sync for Price";
+      : "Request Quote";
   }
 
   function openDrawer() {
@@ -627,7 +588,7 @@
       totalUnits += entry.qty;
       const unitStr = prod.retail_price !== null && prod.retail_price !== undefined
         ? `${formatCurrency(prod.retail_price)} | Line Total: ${formatCurrency(prod.retail_price * entry.qty)}`
-        : "Sync for Price";
+        : "Request Quote";
       if (prod.retail_price !== null && prod.retail_price !== undefined) {
         totalAmount += prod.retail_price * entry.qty;
       }
@@ -690,47 +651,18 @@
     drawerFeedback.textContent = `Downloaded indigo-prints-2027-quote-${cur.toLowerCase()}.csv`;
   }
 
-  function applyUpdatedPayload(nextPayload, announce = true) {
+  function applyUpdatedPayload(nextPayload) {
     if (!nextPayload || !Array.isArray(nextPayload.products)) return;
-    const prevVersion = currentVersion;
     payload = nextPayload;
     ALL_PRODUCTS = nextPayload.products;
     currentVersion = nextPayload.data_version || "";
 
-    updateSyncHeaderStatus();
+    updateStockSummary();
     updateCountsAndPills();
     renderGrid();
     renderDrawer();
     if (state.activeModalCode) {
       openModal(state.activeModalCode);
-    }
-
-    if (announce && prevVersion && currentVersion !== prevVersion) {
-      showToast("Prices and stock updated from live sync.");
-    }
-  }
-
-  async function triggerManualSync() {
-    if (!syncNowBtn) return;
-    syncNowBtn.disabled = true;
-    syncNowBtn.textContent = "Syncing...";
-    try {
-      const res = await fetch("api/sync.php", {
-        method: "POST",
-        headers: { Accept: "application/json" },
-      });
-      const json = await res.json();
-      if (json && json.payload) {
-        applyUpdatedPayload(json.payload, false);
-        showToast(json.sync_message || "Sync complete.");
-      } else {
-        showToast("Sync response received.");
-      }
-    } catch {
-      showToast("Unable to reach sync endpoint.");
-    } finally {
-      syncNowBtn.disabled = false;
-      syncNowBtn.textContent = "Sync Now";
     }
   }
 
@@ -740,7 +672,7 @@
       if (!res.ok) return;
       const nextPayload = await res.json();
       if (nextPayload && nextPayload.data_version && nextPayload.data_version !== currentVersion) {
-        applyUpdatedPayload(nextPayload, true);
+        applyUpdatedPayload(nextPayload);
       }
     } catch {
       // Silent background poll retry on next interval
@@ -748,10 +680,6 @@
   }
 
   // Event Listeners
-  if (syncNowBtn) {
-    syncNowBtn.addEventListener("click", triggerManualSync);
-  }
-
   modalQtyInput.addEventListener("input", () => {
     if (!state.activeModalCode) return;
     const prod = ALL_PRODUCTS.find((p) => p.product_code === state.activeModalCode);
@@ -1106,8 +1034,8 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Initial Render & Live Sync Poll
-  updateSyncHeaderStatus();
+  // Initial Render & Silent Background Refresh
+  updateStockSummary();
   updateCountsAndPills();
   renderGrid();
   renderDrawer();

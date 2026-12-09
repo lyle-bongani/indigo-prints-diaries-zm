@@ -140,7 +140,7 @@ function calculate_retail_price(?float $baseZar, float $fxRate, float $markupPer
 function format_price(?float $amount, string $symbol, bool $space): string
 {
     if ($amount === null) {
-        return 'Sync for Price';
+        return 'Request Quote';
     }
     $formatted = number_format($amount, 2, '.', ',');
     return $symbol . ($space ? ' ' : '') . $formatted;

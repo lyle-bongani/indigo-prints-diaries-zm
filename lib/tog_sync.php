@@ -621,6 +621,9 @@ function run_price_sync(string $rootDir, bool $force = false, ?array $mockLiveMa
             'ok' => true,
             'sync_status' => $syncStatus,
             'sync_message' => $syncMessage,
+            'fx_rate' => $fxRate,
+            'fx_source' => $fxInfo['source'],
+            'markup_percent' => $markupPercent,
             'updated_count' => count($newProducts),
             'priced_count' => $pricedCount,
             'changes_count' => $changesDetected,
@@ -640,9 +643,26 @@ function run_price_sync(string $rootDir, bool $force = false, ?array $mockLiveMa
 function strip_sensitive_fields(array $payload): array
 {
     $public = $payload;
+    unset(
+        $public['markup_percent'],
+        $public['fx_rate'],
+        $public['fx_source'],
+        $public['fx_updated_at'],
+        $public['sync_status'],
+        $public['sync_message'],
+        $public['priced_count'],
+        $public['changes_count']
+    );
     $cleanProducts = [];
     foreach ($payload['products'] ?? [] as $p) {
-        unset($p['base_price_zar']);
+        unset(
+            $p['base_price_zar'],
+            $p['price_changed'],
+            $p['previous_retail_price'],
+            $p['previous_retail_price_formatted'],
+            $p['price_delta_percent'],
+            $p['price_changed_at']
+        );
         $cleanProducts[] = $p;
     }
     $public['products'] = $cleanProducts;

@@ -32,10 +32,8 @@ export function renderHtml(payload) {
   const brandCopyright = String(payload.brand_copyright || "© 2026 Indigo Prints Zimbabwe");
 
   const currencyCode = String(payload.currency_code || "USD");
-  const markupPercent = Number(payload.markup_percent ?? 100);
   const totalStock = (payload.products || []).reduce((acc, item) => acc + (Number(item.available_stock) || 0), 0);
   const totalStockFormatted = totalStock.toLocaleString("en-US");
-  const fxFormatted = Number(payload.fx_rate || 0).toFixed(4);
   const waPrefill = encodeURIComponent(`Hello ${brandName}, I would like to enquire about 2027 Corporate Diaries (${currencyCode}).`);
   const safeInitialJson = JSON.stringify(payload)
     .replace(/</g, "\\u003c")
@@ -56,13 +54,9 @@ export function renderHtml(payload) {
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="announcement-bar" role="region" aria-label="Delivery and live pricing status">
-    <p class="announcement-text">
-      ${esc(brandAnnouncement)}
-      <span id="syncStatusText" class="sync-status-inline"></span>
-    </p>
+  <div class="announcement-bar" role="region" aria-label="Delivery announcement">
+    <p class="announcement-text">${esc(brandAnnouncement)}</p>
     <div class="announcement-actions">
-      <button type="button" class="announcement-sync-btn" id="syncNowBtn">Sync Now</button>
       <a href="#collection" class="announcement-cta">Explore</a>
     </div>
   </div>
@@ -364,7 +358,7 @@ export function renderHtml(payload) {
       <div class="footer-bottom">
         <p>${esc(brandCopyright)}</p>
         <div class="footer-meta">
-          <span id="footerFxInfo">FX 1 ZAR = ${esc(fxFormatted)} ${esc(currencyCode)}</span>
+          <span>In-House Corporate Branding</span>
           <span>${esc(regionLabel)}</span>
         </div>
       </div>
@@ -389,12 +383,10 @@ export function renderHtml(payload) {
           <div class="modal-header-meta">
             <span class="modal-sku" id="modalSku"></span>
             <span class="modal-stock-pill" id="modalStockBadge"></span>
-            <span class="modal-delta-pill" id="modalDeltaBadge" hidden></span>
           </div>
           <h2 class="modal-title" id="modalTitle"></h2>
           <div class="modal-price-row">
             <span class="modal-price" id="modalPrice"></span>
-            <span class="modal-prev-price" id="modalPrevPrice" hidden></span>
           </div>
           <p class="modal-subtotal-line" id="modalSubtotalLine"></p>
           <p class="modal-description" id="modalDescription"></p>
@@ -448,7 +440,7 @@ export function renderHtml(payload) {
           <strong id="drawerTotalAmount">-</strong>
         </div>
       </div>
-      <p class="drawer-price-note" id="drawerPriceNote">${esc(brandCurrencyNote)} Live ${esc(currencyCode)} pricing includes ${esc(markupPercent.toFixed(0))}% markup.</p>
+      <p class="drawer-price-note" id="drawerPriceNote">${esc(brandCurrencyNote)}</p>
       <div class="drawer-footer-actions">
         <button type="button" class="btn-obsidian" id="openOrderFormBtn">Place Order &amp; Email Quote</button>
         <button type="button" class="btn-whatsapp" id="whatsappQuoteBtn">Send on WhatsApp (${esc(orderWhatsappDisplay)})</button>

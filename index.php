@@ -50,14 +50,10 @@ $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBST
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Top Announcement & Live Sync Strip -->
-  <div class="announcement-bar" role="region" aria-label="Delivery and live pricing status">
-    <p class="announcement-text">
-      <?= $h($brandAnnouncement) ?>
-      <span id="syncStatusText" class="sync-status-inline"></span>
-    </p>
+  <!-- Top Announcement Strip -->
+  <div class="announcement-bar" role="region" aria-label="Delivery announcement">
+    <p class="announcement-text"><?= $h($brandAnnouncement) ?></p>
     <div class="announcement-actions">
-      <button type="button" class="announcement-sync-btn" id="syncNowBtn">Sync Now</button>
       <a href="#collection" class="announcement-cta">Explore</a>
     </div>
   </div>
@@ -380,7 +376,7 @@ $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBST
       <div class="footer-bottom">
         <p><?= $h($brandCopyright) ?></p>
         <div class="footer-meta">
-          <span id="footerFxInfo">FX 1 ZAR = <?= $h(number_format((float) ($payload['fx_rate'] ?? 0), 4)) ?> <?= $h($currencyCode) ?></span>
+          <span>In-House Corporate Branding</span>
           <span><?= $h($regionLabel) ?></span>
         </div>
       </div>
@@ -406,12 +402,10 @@ $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBST
           <div class="modal-header-meta">
             <span class="modal-sku" id="modalSku"></span>
             <span class="modal-stock-pill" id="modalStockBadge"></span>
-            <span class="modal-delta-pill" id="modalDeltaBadge" hidden></span>
           </div>
           <h2 class="modal-title" id="modalTitle"></h2>
           <div class="modal-price-row">
             <span class="modal-price" id="modalPrice"></span>
-            <span class="modal-prev-price" id="modalPrevPrice" hidden></span>
           </div>
           <p class="modal-subtotal-line" id="modalSubtotalLine"></p>
           <p class="modal-description" id="modalDescription"></p>
@@ -466,7 +460,7 @@ $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBST
           <strong id="drawerTotalAmount">-</strong>
         </div>
       </div>
-      <p class="drawer-price-note" id="drawerPriceNote"><?= $h($brandCurrencyNote) ?> Live <?= $h($currencyCode) ?> pricing includes <?= $h(number_format($markupPercent, 0)) ?>% markup.</p>
+      <p class="drawer-price-note" id="drawerPriceNote"><?= $h($brandCurrencyNote) ?></p>
       <div class="drawer-footer-actions">
         <button type="button" class="btn-obsidian" id="openOrderFormBtn">Place Order &amp; Email Quote</button>
         <button type="button" class="btn-whatsapp" id="whatsappQuoteBtn">Send on WhatsApp (<?= $h($orderWhatsappDisplay) ?>)</button>

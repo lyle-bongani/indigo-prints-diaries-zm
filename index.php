@@ -372,11 +372,13 @@ $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBST
 
       <p class="footer-word" aria-hidden="true"><?= $h($brandShort) ?></p>
 
+      <?php $spemediaUrl = (strtoupper($siteMarket) === 'ZM') ? 'https://spemedia.co.zm/' : 'https://spemedia.co.zw/'; ?>
       <div class="footer-bottom">
         <p><?= $h($brandCopyright) ?></p>
         <div class="footer-meta">
           <span>In-House Corporate Branding</span>
           <span><?= $h($regionLabel) ?></span>
+          <span>Designed by <a href="<?= $h($spemediaUrl) ?>" target="_blank" rel="noopener noreferrer" class="footer-credit-link">SPEMEDIA</a></span>
         </div>
       </div>
     </div>

@@ -358,6 +358,7 @@ export function renderHtml(payload) {
         <div class="footer-meta">
           <span>In-House Corporate Branding</span>
           <span>${esc(regionLabel)}</span>
+          <span>Designed by <a href="${esc(siteMarket.toUpperCase() === "ZM" ? "https://spemedia.co.zm/" : "https://spemedia.co.zw/")}" target="_blank" rel="noopener noreferrer" class="footer-credit-link">SPEMEDIA</a></span>
         </div>
       </div>
     </div>

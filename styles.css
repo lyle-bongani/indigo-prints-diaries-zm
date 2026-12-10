@@ -1219,6 +1219,15 @@ a {
   flex-wrap: wrap;
 }
 
+.footer-credit-link {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.footer-credit-link:hover {
+  text-decoration: underline;
+}
+
 /* Modal */
 .modal-backdrop {
   position: fixed;

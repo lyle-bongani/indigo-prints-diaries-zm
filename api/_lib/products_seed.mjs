@@ -4,8 +4,8 @@ export const SEED_DATA = {
   "expected_results": 18,
   "scraped_count": 18,
   "scraped_at": "2026-12-09T13:41:35.163672+00:00",
-  "authenticated": false,
-  "price_note": "Trade Only Gifts hides prices behind trade login ('Please Login for Price').",
+  "authenticated": true,
+  "price_note": "Wholesale ZAR base prices captured from Trade Only Gifts authenticated session.",
   "products": [
     {
       "product_code": "ST301BA5-2027",
@@ -15,10 +15,10 @@ export const SEED_DATA = {
       "material": "PU Satin Finish",
       "size": "14.5 (w) x 21 (l)",
       "packaging": "N/A",
-      "available_stock": 5322,
-      "available_stock_raw": "5322 item(s)",
+      "available_stock": 5300,
+      "available_stock_raw": "5300 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 69.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -64,7 +64,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A5",
       "series": "Satin",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 69.0
     },
     {
       "product_code": "ST301EA5-2027",
@@ -74,10 +75,10 @@ export const SEED_DATA = {
       "material": "PU Satin Finish",
       "size": "14.5 (w) x 21 (l) - closed",
       "packaging": "N/A",
-      "available_stock": 3042,
-      "available_stock_raw": "3042 item(s)",
+      "available_stock": 3031,
+      "available_stock_raw": "3031 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 69.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark. Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -123,7 +124,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A5",
       "series": "Satin",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 69.0
     },
     {
       "product_code": "ST302BA5-2027",
@@ -133,10 +135,10 @@ export const SEED_DATA = {
       "material": "Koskin with White Stitching",
       "size": "14.5 (w) x 21 (l)",
       "packaging": "N/A",
-      "available_stock": 4899,
-      "available_stock_raw": "4899 item(s)",
+      "available_stock": 4332,
+      "available_stock_raw": "4332 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 69.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -182,7 +184,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A5",
       "series": "Executive",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 69.0
     },
     {
       "product_code": "ST404BA5-2027",
@@ -192,10 +195,10 @@ export const SEED_DATA = {
       "material": "PU with white stitching",
       "size": "14.5 (w) x 21 (l) - closed",
       "packaging": "N/A",
-      "available_stock": 3896,
-      "available_stock_raw": "3896 item(s)",
+      "available_stock": 3696,
+      "available_stock_raw": "3696 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 76.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -240,7 +243,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A5",
       "series": "Graphite",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 76.0
     },
     {
       "product_code": "ST338HA5-2027",
@@ -250,10 +254,10 @@ export const SEED_DATA = {
       "material": "Koskin with white stitching",
       "size": "14.5 (w) x 21 (l) - closed",
       "packaging": "N/A",
-      "available_stock": 6625,
-      "available_stock_raw": "6625 item(s)",
+      "available_stock": 6520,
+      "available_stock_raw": "6520 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 76.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -298,7 +302,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A5",
       "series": "Stream",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 76.0
     },
     {
       "product_code": "ST338EA5-2027",
@@ -311,7 +316,7 @@ export const SEED_DATA = {
       "available_stock": 3862,
       "available_stock_raw": "3862 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 76.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -356,7 +361,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A5",
       "series": "Stream",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 76.0
     },
     {
       "product_code": "ST301BA4-2027",
@@ -366,10 +372,10 @@ export const SEED_DATA = {
       "material": "PU Satin Finish",
       "size": "21 (w) x 29 (l)",
       "packaging": "N/A",
-      "available_stock": 1292,
-      "available_stock_raw": "1292 item(s)",
+      "available_stock": 1191,
+      "available_stock_raw": "1191 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 120.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -415,7 +421,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A4",
       "series": "Satin",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 120.0
     },
     {
       "product_code": "ST301EA4-2027",
@@ -425,10 +432,10 @@ export const SEED_DATA = {
       "material": "PU Satin Finish",
       "size": "21 (w) x 29 (l) - closed",
       "packaging": "N/A",
-      "available_stock": 1729,
-      "available_stock_raw": "1729 item(s)",
+      "available_stock": 1701,
+      "available_stock_raw": "1701 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 120.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark. Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -474,7 +481,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A4",
       "series": "Satin",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 120.0
     },
     {
       "product_code": "ST302BA4-2027",
@@ -487,7 +495,7 @@ export const SEED_DATA = {
       "available_stock": 0,
       "available_stock_raw": "0 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 120.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -533,7 +541,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A4",
       "series": "Executive",
-      "in_stock": false
+      "in_stock": false,
+      "base_price_zar": 120.0
     },
     {
       "product_code": "ST404BA4-2027",
@@ -546,7 +555,7 @@ export const SEED_DATA = {
       "available_stock": 0,
       "available_stock_raw": "0 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 129.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -591,7 +600,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A4",
       "series": "Graphite",
-      "in_stock": false
+      "in_stock": false,
+      "base_price_zar": 129.0
     },
     {
       "product_code": "ST338EA4-2027",
@@ -601,10 +611,10 @@ export const SEED_DATA = {
       "material": "Koskin with white stitching",
       "size": "21 (w) x 29 (l) - closed",
       "packaging": "N/A",
-      "available_stock": 525,
-      "available_stock_raw": "525 item(s)",
+      "available_stock": 535,
+      "available_stock_raw": "535 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 129.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -649,7 +659,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A4",
       "series": "Stream",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 129.0
     },
     {
       "product_code": "ST338HA4-2027",
@@ -659,10 +670,10 @@ export const SEED_DATA = {
       "material": "Koskin with white stitching",
       "size": "21 (w) x 29 (l) - closed",
       "packaging": "N/A",
-      "available_stock": 1786,
-      "available_stock_raw": "1786 item(s)",
+      "available_stock": 1686,
+      "available_stock_raw": "1686 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 129.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -707,7 +718,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "A4",
       "series": "Stream",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 129.0
     },
     {
       "product_code": "ST338SetE-2027",
@@ -717,10 +729,10 @@ export const SEED_DATA = {
       "material": "Koskin & Stainless Steel-Copper Pen",
       "size": "27.5 (l) x 18.3 (w) x 2.8 (d)",
       "packaging": "Set Box",
-      "available_stock": 335,
-      "available_stock_raw": "335 item(s)",
+      "available_stock": 341,
+      "available_stock_raw": "341 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 150.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Includes A5 Stream Diary and Gleam Ball Point Pen. Diary comes with Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -752,7 +764,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "Set",
       "series": "Stream",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 150.0
     },
     {
       "product_code": "ST338SetH-2027",
@@ -762,10 +775,10 @@ export const SEED_DATA = {
       "material": "Koskin & Stainless Steel-Copper Pen",
       "size": "27.5 (l) x 18.3 (w) x 2.8 (d)",
       "packaging": "Set Box",
-      "available_stock": 335,
-      "available_stock_raw": "335 item(s)",
+      "available_stock": 341,
+      "available_stock_raw": "341 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 150.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Includes A5 Stream Diary and Gleam Ball Point Pen. Diary comes with Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -797,7 +810,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "Set",
       "series": "Stream",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 150.0
     },
     {
       "product_code": "ST301SetE-2027",
@@ -807,10 +821,10 @@ export const SEED_DATA = {
       "material": "PU Satin Finish Diary & Stainless Steel-Copper Pen",
       "size": "27.5 (l) x 18.3 (w) x 2.8 (d)",
       "packaging": "Set Box",
-      "available_stock": 1649,
-      "available_stock_raw": "1649 item(s)",
+      "available_stock": 1474,
+      "available_stock_raw": "1474 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 155.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Includes A5 Satin Diary and Midnight Muse Ball Point Pen. Diary comes with Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -842,7 +856,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "Set",
       "series": "Satin",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 155.0
     },
     {
       "product_code": "ST302SetB-2027",
@@ -852,10 +867,10 @@ export const SEED_DATA = {
       "material": "Koskin Diary & Copper Pen",
       "size": "27.5 (l) x 18.3 (w) x 2.8 (d)",
       "packaging": "Set Box",
-      "available_stock": 0,
-      "available_stock_raw": "0 item(s)",
+      "available_stock": 25,
+      "available_stock_raw": "25 item(s)",
       "stock_arriving": "1044",
-      "price": "Please Login for Price",
+      "price": "R 155.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Includes A5 Exec Diary and Rhombus Ball Point Pen. Diary comes with Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -888,7 +903,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "Set",
       "series": "Executive",
-      "in_stock": false
+      "in_stock": true,
+      "base_price_zar": 155.0
     },
     {
       "product_code": "ST301SetB-2027",
@@ -901,7 +917,7 @@ export const SEED_DATA = {
       "available_stock": 810,
       "available_stock_raw": "810 item(s)",
       "stock_arriving": "N/A",
-      "price": "Please Login for Price",
+      "price": "R 155.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Includes A5 Satin Diary and Scribe Ball Point Pen. Diary comes with Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -934,7 +950,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "Set",
       "series": "Satin",
-      "in_stock": true
+      "in_stock": true,
+      "base_price_zar": 155.0
     },
     {
       "product_code": "ST404SetB-2027",
@@ -944,10 +961,10 @@ export const SEED_DATA = {
       "material": "PU Diary & Copper Pen",
       "size": "27.5 (l) x 18.3 (w) x 2.8 (d)",
       "packaging": "Set Box",
-      "available_stock": 0,
-      "available_stock_raw": "0 item(s)",
+      "available_stock": 25,
+      "available_stock_raw": "25 item(s)",
       "stock_arriving": "860",
-      "price": "Please Login for Price",
+      "price": "R 162.00",
       "is_promotion": false,
       "is_clearance": false,
       "description": "Includes A5 Graphite Diary and Rhombus Ball Point Pen. Diary comes with Daily Inspirational Quotes. Page-A-Day. With Satin Bookmark.Inner pages Include: Public Holidays, Social and Environmental Days, Holy Days & Religious Festivals, School Calendar, Africa Map, Emergency Numbers, International Dialling Codes, Web Directory, SA National Symbols, Gautrain Timetable",
@@ -979,7 +996,8 @@ export const SEED_DATA = {
       "extra_specs": {},
       "format": "Set",
       "series": "Graphite",
-      "in_stock": false
+      "in_stock": true,
+      "base_price_zar": 162.0
     }
   ]
 };

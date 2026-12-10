@@ -492,7 +492,7 @@ function run_price_sync(string $rootDir, bool $force = false, ?array $mockLiveMa
                 $stockArriving = (string) $live['stock_arriving'];
             }
 
-            // Determine wholesale base ZAR price (live -> override -> preserved on auth failure)
+            // Determine wholesale base ZAR price (live -> override -> preserved on auth failure -> seed fallback)
             $baseZar = null;
             if ($live && isset($live['base_price_zar']) && $live['base_price_zar'] !== null) {
                 $baseZar = (float) $live['base_price_zar'];
@@ -500,6 +500,8 @@ function run_price_sync(string $rootDir, bool $force = false, ?array $mockLiveMa
                 $baseZar = (float) $overrides[$code];
             } elseif ($prev && isset($prev['base_price_zar']) && $prev['base_price_zar'] !== null && $syncStatus !== 'synced') {
                 $baseZar = (float) $prev['base_price_zar'];
+            } elseif (isset($prod['base_price_zar']) && is_numeric($prod['base_price_zar']) && (float) $prod['base_price_zar'] > 0) {
+                $baseZar = (float) $prod['base_price_zar'];
             }
 
             $retailPrice = calculate_retail_price($baseZar, $fxRate, $markupPercent);
@@ -537,6 +539,7 @@ function run_price_sync(string $rootDir, bool $force = false, ?array $mockLiveMa
             }
 
             $merged = $prod;
+            $merged['price'] = $retailFormatted;
             $merged['available_stock'] = $availableStock;
             $merged['available_stock_raw'] = $availableStock . ' item(s)';
             $merged['in_stock'] = $availableStock > 0;

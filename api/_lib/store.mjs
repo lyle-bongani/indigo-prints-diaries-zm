@@ -469,6 +469,8 @@ export async function runPriceSync(force = false, mockLiveMap = null) {
       baseZar = Number(overrides[code]);
     } else if (prev && prev.base_price_zar !== null && prev.base_price_zar !== undefined && syncStatus !== "synced") {
       baseZar = Number(prev.base_price_zar);
+    } else if (prod.base_price_zar !== null && prod.base_price_zar !== undefined && Number(prod.base_price_zar) > 0) {
+      baseZar = Number(prod.base_price_zar);
     }
 
     const retailPrice = calculateRetailPrice(baseZar, fxRate, markupPercent);
@@ -505,6 +507,7 @@ export async function runPriceSync(force = false, mockLiveMap = null) {
 
     newProducts.push({
       ...prod,
+      price: retailFormatted,
       available_stock: availableStock,
       available_stock_raw: `${availableStock} item(s)`,
       in_stock: availableStock > 0,

@@ -22,11 +22,11 @@ export function renderHtml(payload) {
   const heroSubtitle = String(payload.brand_hero_subtitle || "");
   const footerDesc = String(payload.brand_footer_desc || "");
   const brandAddress = String(payload.brand_address || "");
-  const brandPhone = String(payload.brand_phone || "+263 77 626 0360");
+  const brandPhone = String(payload.brand_phone || "+263 776 260 360");
   const brandTelHref = `tel:${brandPhone.replace(/[^+\d]/g, "")}`;
   const orderEmail = String(payload.order_email || payload.brand_email || "spemediaapps@gmail.com");
   const orderWhatsapp = String(payload.order_whatsapp || payload.brand_whatsapp || "263776260360").replace(/\D/g, "");
-  const orderWhatsappDisplay = String(payload.order_whatsapp_display || "+263 77 626 0360");
+  const orderWhatsappDisplay = String(payload.order_whatsapp_display || "+263 776 260 360");
   const brandHours = String(payload.brand_hours || "Mon to Fri, 08:00 - 17:00");
   const brandCurrencyNote = String(payload.brand_currency_note || "Prices shown in US dollars.");
   const brandCopyright = String(payload.brand_copyright || "© 2026 Indigo Prints Zimbabwe");
@@ -34,7 +34,6 @@ export function renderHtml(payload) {
   const currencyCode = String(payload.currency_code || "USD");
   const totalStock = (payload.products || []).reduce((acc, item) => acc + (Number(item.available_stock) || 0), 0);
   const totalStockFormatted = totalStock.toLocaleString("en-US");
-  const waPrefill = encodeURIComponent(`Hello ${brandName}, I would like to enquire about 2027 Corporate Diaries (${currencyCode}).`);
   const safeInitialJson = JSON.stringify(payload)
     .replace(/</g, "\\u003c")
     .replace(/>/g, "\\u003e")
@@ -74,7 +73,6 @@ export function renderHtml(payload) {
             <span class="brand-logo-wrap">
               <img src="assets/logo.webp" alt="${esc(brandShort)}" class="brand-logo-img" />
             </span>
-            <span class="brand-market-tag">${esc(siteMarket)} / ${esc(currencyCode)}</span>
           </a>
           <ul class="nav-links" id="navLinks">
             <li><a href="${esc(brandMainUrl)}" target="_blank" rel="noopener noreferrer">Main Site</a></li>
@@ -517,11 +515,6 @@ export function renderHtml(payload) {
       </div>
     </div>
   </div>
-
-  <a href="https://wa.me/${esc(orderWhatsapp)}?text=${waPrefill}" target="_blank" rel="noopener noreferrer" class="floating-wa-btn" aria-label="Chat on WhatsApp ${esc(orderWhatsappDisplay)}">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    <span>WhatsApp</span>
-  </a>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 

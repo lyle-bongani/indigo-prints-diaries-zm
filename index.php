@@ -16,13 +16,13 @@ $stockLabel = (string) ($payload['site_stock_label'] ?? 'Harare Branding Floor &
 $heroSubtitle = (string) ($payload['brand_hero_subtitle'] ?? 'Branded A5, A4, and boxed executive diary sets supplied and branded in house.');
 $footerDesc = (string) ($payload['brand_footer_desc'] ?? 'Branded corporate diaries, workwear, and promotional gifts.');
 $brandAddress = (string) ($payload['brand_address'] ?? '18203 Dan Judson Road, Milton Park, Harare');
-$brandPhone = (string) ($payload['brand_phone'] ?? '+263 77 626 0360');
+$brandPhone = (string) ($payload['brand_phone'] ?? '+263 776 260 360');
 $brandTelHref = 'tel:' . preg_replace('/[^+\d]/', '', $brandPhone);
 $brandWhatsapp = preg_replace('/\D/', '', (string) ($payload['brand_whatsapp'] ?? '263776260360'));
 $brandEmail = (string) ($payload['brand_email'] ?? 'spemediaapps@gmail.com');
 $orderEmail = (string) ($payload['order_email'] ?? $brandEmail);
 $orderWhatsapp = preg_replace('/\D/', '', (string) ($payload['order_whatsapp'] ?? $brandWhatsapp));
-$orderWhatsappDisplay = (string) ($payload['order_whatsapp_display'] ?? '+263 77 626 0360');
+$orderWhatsappDisplay = (string) ($payload['order_whatsapp_display'] ?? '+263 776 260 360');
 $brandHours = (string) ($payload['brand_hours'] ?? 'Mon to Fri, 08:00 - 17:00');
 $brandCurrencyNote = (string) ($payload['brand_currency_note'] ?? 'Prices shown in US dollars.');
 $brandCopyright = (string) ($payload['brand_copyright'] ?? '© 2026 Indigo Prints Zimbabwe');
@@ -72,7 +72,6 @@ $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBST
             <span class="brand-logo-wrap">
               <img src="assets/logo.webp" alt="<?= $h($brandShort) ?>" class="brand-logo-img" />
             </span>
-            <span class="brand-market-tag"><?= $h($siteMarket) ?> / <?= $h($currencyCode) ?></span>
           </a>
           <ul class="nav-links" id="navLinks">
             <li><a href="<?= $h($brandMainUrl) ?>" target="_blank" rel="noopener noreferrer">Main Site</a></li>
@@ -538,12 +537,6 @@ $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBST
       </div>
     </div>
   </div>
-
-  <!-- Floating WhatsApp Quick-Chat Button -->
-  <a href="https://wa.me/<?= $h($orderWhatsapp) ?>?text=<?= rawurlencode("Hello {$brandName}, I would like to enquire about 2027 Corporate Diaries ({$currencyCode}).") ?>" target="_blank" rel="noopener noreferrer" class="floating-wa-btn" aria-label="Chat on WhatsApp <?= $h($orderWhatsappDisplay) ?>">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    <span>WhatsApp</span>
-  </a>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

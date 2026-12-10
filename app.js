@@ -1034,11 +1034,80 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
+  // Indigo Prints WhatsApp Chat Widget
+  function initWhatsAppWidget() {
+    const number = String(payload.order_whatsapp || payload.brand_whatsapp || "263776260360").replace(/\D/g, "");
+    if (!number) return;
+    const brandName = payload.brand_name || "Indigo Prints";
+    const greeting = `Hello, thanks for contacting ${brandName}. Ask about 2027 corporate diaries, diary sets or custom branding and our team will reply.`;
+    const waMark = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.08-.3-.15-1.26-.47-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.48s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.5 9.5 0 0 1-4.84-1.33l-.35-.2-3.6.94.96-3.5-.23-.36a9.44 9.44 0 0 1-1.45-5.05c0-5.22 4.27-9.47 9.53-9.47 2.54 0 4.93.99 6.73 2.78a9.42 9.42 0 0 1 2.79 6.7c0 5.22-4.28 9.49-9.53 9.49ZM19.5 4.4A11.2 11.2 0 0 0 12.05 1C5.85 1 .8 6.03.8 12.2c0 1.97.52 3.9 1.5 5.6L.7 23.5l5.85-1.53a11.3 11.3 0 0 0 5.5 1.4h.01c6.2 0 11.25-5.03 11.25-11.2a11.1 11.1 0 0 0-3.3-7.92Z"/></svg>`;
+
+    const wrap = document.createElement("div");
+    wrap.innerHTML = `
+      <div class="wa-panel" id="wa-panel" role="dialog" aria-label="Chat on WhatsApp" hidden>
+        <div class="wa-head">
+          <span class="wa-avatar">${waMark}</span>
+          <span class="wa-who">
+            <strong id="wa-name"></strong>
+            <small>Typically replies within business hours</small>
+          </span>
+          <button type="button" class="wa-close" id="wa-close" aria-label="Close chat">&times;</button>
+        </div>
+        <div class="wa-body"><p class="wa-bubble" id="wa-greeting"></p></div>
+        <div class="wa-compose">
+          <label class="sr-only" for="wa-message">Your message</label>
+          <textarea id="wa-message" rows="1" placeholder="Type a message"></textarea>
+          <button type="button" class="wa-send" id="wa-send" aria-label="Send on WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="wa-launcher" id="wa-launcher" aria-expanded="false" aria-controls="wa-panel" aria-label="Chat with us on WhatsApp">${waMark}</button>`;
+    document.body.append(...wrap.children);
+
+    document.getElementById("wa-name").textContent = brandName;
+    document.getElementById("wa-greeting").textContent = greeting;
+
+    const panel = document.getElementById("wa-panel");
+    const launcher = document.getElementById("wa-launcher");
+    const box = document.getElementById("wa-message");
+
+    function openPanel(open) {
+      panel.hidden = !open;
+      launcher.setAttribute("aria-expanded", String(open));
+      launcher.classList.toggle("open", open);
+      launcher.setAttribute("aria-label", open ? "Close WhatsApp chat" : "Chat with us on WhatsApp");
+      if (open) box.focus();
+    }
+
+    function send() {
+      const text = box.value.trim();
+      if (!text) return;
+      window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      box.value = "";
+      openPanel(false);
+    }
+
+    launcher.addEventListener("click", () => openPanel(panel.hidden));
+    document.getElementById("wa-close").addEventListener("click", () => openPanel(false));
+    document.getElementById("wa-send").addEventListener("click", send);
+    box.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        send();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !panel.hidden) openPanel(false);
+    });
+  }
+
   // Initial Render & Silent Background Refresh
   updateStockSummary();
   updateCountsAndPills();
   renderGrid();
   renderDrawer();
+  initWhatsAppWidget();
 
   setInterval(pollLatestProducts, 60000);
 })();
